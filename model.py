@@ -32,7 +32,7 @@ TTA_MODES = ["none", "h", "v", "hv"]
 class SegmentationModel(nn.Module):
     def __init__(self, encoder):
         super().__init__()
-        self.net = smp.Unet(
+        self.net = smp.UnetPlusPlus(
             encoder_name=encoder,
             encoder_weights=None,
             in_channels=1,
