@@ -38,9 +38,9 @@ uploaded = st.file_uploader("Choose an image", type=["png", "jpg", "jpeg", "bmp"
 
 if uploaded is not None:
     image = Image.open(uploaded).convert("L")
-    st.image(image, caption="Uploaded image", use_container_width=True)
+    st.image(image, caption="Uploaded image", use_column_width=True)
 
-    if st.button("Predict defects", type="primary", use_container_width=True):
+    if st.button("Predict defects", type="primary", use_column_width=True):
         if HF_REPO_ID.startswith("YOUR_USERNAME"):
             st.error("Set HF_REPO_ID in your Streamlit Secrets before running predictions.")
             st.stop()
@@ -72,9 +72,9 @@ if uploaded is not None:
         overlay = (0.55 * overlay + 0.45 * color_mask).clip(0, 255).astype(np.uint8)
         col1, col2 = st.columns(2)
         with col1:
-            st.image(image, caption="Original", use_container_width=True)
+            st.image(image, caption="Original", use_column_width=True)
         with col2:
-            st.image(overlay, caption="Predicted segmentation", use_container_width=True)
+            st.image(overlay, caption="Predicted segmentation", use_column_width=True)
 
         if found:
             st.success("Detected: " + ", ".join(found))
@@ -93,5 +93,5 @@ if uploaded is not None:
             data=buffer.getvalue(),
             file_name="predicted_mask.png",
             mime="image/png",
-            use_container_width=True,
+            use_column_width=True,
         )
