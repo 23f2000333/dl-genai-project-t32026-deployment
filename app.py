@@ -40,7 +40,7 @@ if uploaded is not None:
     image = Image.open(uploaded).convert("L")
     st.image(image, caption="Uploaded image")
 
-    if st.button("Predict defects", type="primary", use_column_width=True):
+    if st.button("Predict defects", type="primary", use_container_width=True):
         if HF_REPO_ID.startswith("YOUR_USERNAME"):
             st.error("Set HF_REPO_ID in your Streamlit Secrets before running predictions.")
             st.stop()
